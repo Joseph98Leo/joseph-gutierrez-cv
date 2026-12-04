@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Joseph Gutierrez — Frontend Developer</title>
-<meta name="description" content="Joseph Gutierrez, frontend developer working across React, Java/Spring Boot and NestJS.">
+<title>Joseph Gutierrez — Full Stack Developer</title>
+<meta name="description" content="Joseph Gutierrez, full stack developer working across React, React Native, NestJS and Java/Spring Boot. Founder of Caserito.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -14,7 +14,7 @@
     --surface: #E7E2D5;
     --ink: #191C22;
     --ink-soft: #4C525A;
-    --ink-faint: #7D828A;
+    --ink-faint: #696E76;
     --accent: #146356;
     --accent-strong: #0E4A40;
     --accent-warm: #B4682B;
@@ -35,7 +35,7 @@
       --surface: #1B1F23;
       --ink: #E9E6DC;
       --ink-soft: #ABB0B6;
-      --ink-faint: #6E747C;
+      --ink-faint: #8A9098;
       --accent: #5CBBA7;
       --accent-strong: #83CEBE;
       --accent-warm: #D98F4E;
@@ -48,7 +48,7 @@
     --surface: #1B1F23;
     --ink: #E9E6DC;
     --ink-soft: #ABB0B6;
-    --ink-faint: #6E747C;
+    --ink-faint: #8A9098;
     --accent: #5CBBA7;
     --accent-strong: #83CEBE;
     --accent-warm: #D98F4E;
@@ -311,6 +311,95 @@
     .log-entry{ grid-template-columns: 1fr; gap: 8px; }
   }
 
+  /* ---------- featured project ---------- */
+  .project{
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 40px;
+    align-items: start;
+  }
+  .project-name{
+    font-family: var(--font-display);
+    font-size: clamp(1.9rem, 4vw, 2.4rem);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+  .project-meta{
+    margin-top: 8px;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--accent-warm);
+  }
+  .project-lede{
+    margin-top: 16px;
+    max-width: 58ch;
+    color: var(--ink-soft);
+    font-size: 1.02rem;
+  }
+  .project-points{
+    margin-top: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 60ch;
+  }
+  .project-points li{
+    position: relative;
+    padding-left: 18px;
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+  }
+  .project-points li::before{
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.72em;
+    width: 8px;
+    height: 1px;
+    background: var(--accent);
+  }
+  .project-points strong{ color: var(--ink); font-weight: 500; }
+  .project-links{
+    margin-top: 22px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .project-shots{
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .project-shots figure{ margin: 0; }
+  .project-shots img{
+    display: block;
+    width: 132px;
+    height: auto;
+    aspect-ratio: 720 / 1512;
+    border-radius: 14px;
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+  }
+  .project-shots figure:nth-child(2){ margin-top: 28px; }
+  .project-shots figcaption{
+    margin-top: 8px;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--ink-faint);
+    text-align: center;
+  }
+  @media (max-width: 820px){
+    .project{ grid-template-columns: 1fr; gap: 32px; }
+    .project-shots{ justify-content: flex-start; }
+  }
+  @media (max-width: 480px){
+    .project-shots{ gap: 8px; }
+    .project-shots figure{ flex: 1 1 0; min-width: 0; }
+    .project-shots img{ width: 100%; border-radius: 10px; }
+    .project-shots figure:nth-child(2){ margin-top: 16px; }
+  }
+
   /* ---------- stack ---------- */
   .stack-groups{
     display: flex;
@@ -448,6 +537,12 @@
 
   /* reveal targets: default visible, JS hides only after GSAP confirms it can animate */
   [data-reveal]{ opacity: 1; }
+
+  a:focus-visible, button:focus-visible{
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
 </style>
 </head>
 <body>
@@ -457,6 +552,7 @@
     <a class="nav-mark" href="#top">joseph<span>.</span>dev</a>
     <ul class="nav-links">
       <li><a href="#profile" data-i18n="nav.profile">Profile</a></li>
+      <li><a href="#project" data-i18n="nav.project">Project</a></li>
       <li><a href="#experience" data-i18n="nav.experience">Experience</a></li>
       <li><a href="#stack" data-i18n="nav.stack">Stack</a></li>
       <li><a href="#education" data-i18n="nav.education">Education</a></li>
@@ -473,8 +569,9 @@
   <section class="hero" style="border-top:none;">
     <span class="eyebrow"><span class="cursor"></span><span data-i18n="hero.eyebrow">Lima, Perú — open to tech roles</span></span>
     <h1 data-i18n="hero.title">Joseph Gutierrez</h1>
-    <p class="hero-tagline" data-i18n="hero.tagline">Software Engineering student at USIL and Cibertec graduate, working across React on the frontend and Java/Spring Boot or NestJS on the backend. Most at home turning a working API into an interface people don't have to think about.</p>
+    <p class="hero-tagline" data-i18n="hero.tagline">Software Engineering student at USIL and Cibertec graduate, working across React and React Native on the frontend and NestJS or Java/Spring Boot on the backend. Founder of <a href="https://caseritoapp.com" target="_blank" rel="noopener">Caserito</a>, a SaaS for small retailers in Peru that I built and run in production.</p>
     <div class="hero-contacts">
+      <a class="chip" id="cvLink" href="JosephGutierrez_CV.pdf" download data-i18n="hero.cv">download CV (PDF)</a>
       <a class="chip" href="mailto:joseph98.gutierrez@gmail.com">joseph98.gutierrez@gmail.com</a>
       <a class="chip" href="tel:+51924162690">+51 924 162 690</a>
       <a class="chip" href="https://www.linkedin.com/in/joseph-michael-gutierrez-mamani-478120253/" target="_blank" rel="noopener">linkedin.com/in/joseph-gutierrez</a>
@@ -486,13 +583,81 @@
       <h2 data-i18n="profile.heading">Profile</h2>
       <span class="section-tag" data-i18n="profile.tag">Readme</span>
     </div>
-    <p class="profile-text" data-i18n="profile.body">Graduate of Cibertec Institute in Computer Science and Information Technology, now validating those studies as an undergraduate at San Ignacio de Loyola University (USIL). Genuinely curious about new technologies and how fast the field moves — currently looking for a frontend role to grow into, with a backend foundation solid enough to work well with the rest of the team.</p>
+    <p class="profile-text" data-i18n="profile.body">Graduate of Cibertec Institute in Computer Science and Information Technology, now validating those studies as an undergraduate at San Ignacio de Loyola University (USIL). Building Caserito taught me to own a product end to end, from talking with store owners to shipping updates to their phones. Genuinely curious about new technologies and how fast the field moves, and looking for a frontend or full stack role to grow into.</p>
+  </section>
+
+  <section id="project">
+    <div class="section-head">
+      <h2 data-i18n="project.heading">Featured project</h2>
+      <span class="section-tag" data-i18n="project.tag">In production</span>
+    </div>
+    <div class="project">
+      <div data-reveal>
+        <h3 class="project-name">Caserito</h3>
+        <div class="project-meta" data-i18n="project.meta">2026 — present · founder &amp; full stack developer</div>
+        <p class="project-lede" data-i18n="project.lede">Inventory and sales for neighborhood stores (bodegas) and clothing shops in Peru, replacing the paper notebook. I designed, built, deployed and sell it on my own: Android app, web app, API and infrastructure.</p>
+        <ul class="project-points">
+          <li data-i18n="project.p1"><strong>Mobile and web from one codebase:</strong> React Native (Expo) and TypeScript: barcode scanning, sales, inventory, returns and PDF/Excel reports, with over-the-air updates.</li>
+          <li data-i18n="project.p2"><strong>Native Kotlin module</strong> to print receipts on Bluetooth thermal printers (ESC/POS).</li>
+          <li data-i18n="project.p3"><strong>Multi-tenant API</strong> in NestJS, Prisma and PostgreSQL with Row-Level Security, idempotent sales, branches and warehouses, covered by 350+ end-to-end tests.</li>
+          <li data-i18n="project.p4"><strong>Runs in production</strong> on a Linux server with Docker and Caddy, encrypted daily backups and error monitoring.</li>
+        </ul>
+        <div class="log-stack">
+          <span class="tag">TypeScript</span>
+          <span class="tag">React Native</span>
+          <span class="tag">Expo</span>
+          <span class="tag">NestJS</span>
+          <span class="tag">Prisma</span>
+          <span class="tag">PostgreSQL</span>
+          <span class="tag">Kotlin</span>
+          <span class="tag">Docker</span>
+        </div>
+        <div class="project-links">
+          <a class="chip" href="https://caseritoapp.com" target="_blank" rel="noopener" data-i18n="project.visit">visit caseritoapp.com →</a>
+        </div>
+      </div>
+      <div class="project-shots" data-reveal>
+        <figure>
+          <img src="img/caserito-vender.webp" width="720" height="1512" loading="lazy" decoding="async" alt="Caserito sell screen: product search, barcode scanner button and frequent products" data-i18n-alt="project.alt1">
+          <figcaption data-i18n="project.c1">sell</figcaption>
+        </figure>
+        <figure>
+          <img src="img/caserito-ropa-talla.webp" width="720" height="1512" loading="lazy" decoding="async" alt="Caserito for clothing shops: choosing size and color of a garment" data-i18n-alt="project.alt2">
+          <figcaption data-i18n="project.c2">sizes &amp; colors</figcaption>
+        </figure>
+        <figure>
+          <img src="img/caserito-reportes.webp" width="720" height="1512" loading="lazy" decoding="async" alt="Caserito reports: total sold, profit, cash and best sellers" data-i18n-alt="project.alt3">
+          <figcaption data-i18n="project.c3">reports</figcaption>
+        </figure>
+      </div>
+    </div>
   </section>
 
   <section id="experience">
     <div class="section-head">
       <h2 data-i18n="experience.heading">Experience</h2>
       <span class="section-tag" data-i18n="experience.tag">Changelog</span>
+    </div>
+
+    <div class="log-entry" data-reveal>
+      <div class="log-meta">
+        <span class="log-version" data-i18n="experience.e0.when">2026 — present</span>
+      </div>
+      <div>
+        <div class="log-role" data-i18n="experience.e0.role">Founder &amp; Full Stack Developer</div>
+        <div class="log-org">Caserito · <a href="https://caseritoapp.com" target="_blank" rel="noopener">caseritoapp.com</a></div>
+        <div class="log-body">
+          <p data-i18n="experience.e0.p1">Built and launched a multi-tenant SaaS for small retailers: Android and web app in React Native, NestJS API on PostgreSQL with Row-Level Security.</p>
+          <p data-i18n="experience.e0.p2">Own the whole cycle: product decisions with store owners, development, testing, deployment, backups and monitoring.</p>
+        </div>
+        <div class="log-stack">
+          <span class="tag">React Native</span>
+          <span class="tag">TypeScript</span>
+          <span class="tag">NestJS</span>
+          <span class="tag">PostgreSQL</span>
+          <span class="tag">Docker</span>
+        </div>
+      </div>
     </div>
 
     <div class="log-entry" data-reveal>
@@ -550,28 +715,53 @@
         <span class="stack-label">Frontend</span>
         <div class="stack-chips">
           <span class="tag">React</span>
+          <span class="tag">TypeScript</span>
           <span class="tag">JavaScript</span>
           <span class="tag">Zustand</span>
           <span class="tag">TanStack Query</span>
           <span class="tag">Tailwind CSS</span>
+          <span class="tag">GSAP</span>
+        </div>
+      </div>
+      <div class="stack-group">
+        <span class="stack-label" data-i18n="stack.mobile">Mobile</span>
+        <div class="stack-chips">
+          <span class="tag">React Native</span>
+          <span class="tag">Expo</span>
+          <span class="tag">Kotlin</span>
+          <span class="tag">Jetpack Compose</span>
         </div>
       </div>
       <div class="stack-group">
         <span class="stack-label">Backend</span>
         <div class="stack-chips">
+          <span class="tag">NestJS</span>
+          <span class="tag">Prisma</span>
           <span class="tag">Java</span>
           <span class="tag">Spring Boot</span>
-          <span class="tag">NestJS</span>
           <span class="tag">PostgreSQL</span>
           <span class="tag">MySQL</span>
           <span class="tag">JWT</span>
         </div>
       </div>
       <div class="stack-group">
-        <span class="stack-label" data-i18n="stack.mobile">Mobile</span>
+        <span class="stack-label" data-i18n="stack.ai">AI</span>
         <div class="stack-chips">
-          <span class="tag">Kotlin</span>
-          <span class="tag">Jetpack Compose</span>
+          <span class="tag">Claude Code</span>
+          <span class="tag" data-i18n="stack.harness">Agent harnesses (Herder)</span>
+          <span class="tag" data-i18n="stack.slm">Small language models (Qwen)</span>
+          <span class="tag">RAG</span>
+        </div>
+      </div>
+      <div class="stack-group">
+        <span class="stack-label">DevOps</span>
+        <div class="stack-chips">
+          <span class="tag">Docker</span>
+          <span class="tag">Caddy</span>
+          <span class="tag">Linux</span>
+          <span class="tag">Git &amp; GitHub</span>
+          <span class="tag">EAS Build/Update</span>
+          <span class="tag">Sentry</span>
         </div>
       </div>
     </div>
@@ -662,7 +852,7 @@
 <footer class="wrap">
   <div class="foot-inner">
     <div class="foot-cta">
-      <h2 data-i18n="footer.heading">Let's talk about a frontend role.</h2>
+      <h2 data-i18n="footer.heading">Let's talk about a frontend or full stack role.</h2>
       <p data-i18n="footer.body">Fastest reply is by email — happy to send the full CV or walk through any project above.</p>
     </div>
     <a class="foot-btn" href="mailto:joseph98.gutierrez@gmail.com" data-i18n="footer.cta">Email me →</a>
@@ -715,21 +905,42 @@
   (function(){
     var STORAGE_KEY = 'cv-lang';
     var titles = {
-      en: 'Joseph Gutierrez — Frontend Developer',
-      es: 'Joseph Gutierrez — Desarrollador Frontend'
+      en: 'Joseph Gutierrez — Full Stack Developer',
+      es: 'Joseph Gutierrez — Desarrollador Full Stack'
     };
     var es = {
       'nav.profile': 'Perfil',
+      'nav.project': 'Proyecto',
+      'hero.cv': 'descargar CV (PDF)',
+      'project.heading': 'Proyecto destacado',
+      'project.tag': 'En producción',
+      'project.meta': '2026 — presente · fundador y desarrollador full stack',
+      'project.lede': 'Inventario y ventas para bodegas y tiendas de ropa en Perú, en lugar del cuaderno. Lo diseñé, construí, desplegué y lo vendo por mi cuenta: app Android, app web, API e infraestructura.',
+      'project.p1': '<strong>Móvil y web con un solo código:</strong> React Native (Expo) y TypeScript: escaneo de códigos de barras, ventas, inventario, devoluciones y reportes en PDF/Excel, con actualizaciones remotas.',
+      'project.p2': '<strong>Módulo nativo en Kotlin</strong> para imprimir tickets en impresoras térmicas Bluetooth (ESC/POS).',
+      'project.p3': '<strong>API multi-negocio</strong> en NestJS, Prisma y PostgreSQL con Row-Level Security, ventas idempotentes, sucursales y almacenes, cubierta por más de 350 pruebas end-to-end.',
+      'project.p4': '<strong>En producción</strong> en un servidor Linux con Docker y Caddy, respaldos diarios cifrados y monitoreo de errores.',
+      'project.visit': 'visitar caseritoapp.com →',
+      'project.c1': 'vender',
+      'project.c2': 'tallas y colores',
+      'project.c3': 'reportes',
+      'project.alt1': 'Pantalla de venta de Caserito: buscador de productos, botón para escanear y productos frecuentes',
+      'project.alt2': 'Caserito para tiendas de ropa: elegir talla y color de una prenda',
+      'project.alt3': 'Reportes de Caserito: total vendido, ganancia, caja y más vendidos',
+      'experience.e0.when': '2026 — presente',
+      'experience.e0.role': 'Fundador y Desarrollador Full Stack',
+      'experience.e0.p1': 'Construí y lancé un SaaS multi-negocio para pequeños comercios: app Android y web en React Native, API en NestJS sobre PostgreSQL con Row-Level Security.',
+      'experience.e0.p2': 'Me encargo de todo el ciclo: decisiones de producto con los dueños de las tiendas, desarrollo, pruebas, despliegue, respaldos y monitoreo.',
       'nav.experience': 'Experiencia',
       'nav.stack': 'Stack',
       'nav.education': 'Educación',
       'nav.cta': 'escríbeme',
       'hero.eyebrow': 'Lima, Perú — abierto a roles tecnológicos',
       'hero.title': 'Joseph Gutierrez',
-      'hero.tagline': 'Estudiante de Ingeniería de Software en la USIL y egresado de Cibertec, trabajando entre React en el frontend y Java/Spring Boot o NestJS en el backend. Donde más cómodo estoy es convirtiendo una API que funciona en una interfaz en la que nadie tiene que pensar.',
+      'hero.tagline': 'Estudiante de Ingeniería de Software en la USIL y egresado de Cibertec, trabajando entre React y React Native en el frontend y NestJS o Java/Spring Boot en el backend. Fundador de <a href="https://caseritoapp.com" target="_blank" rel="noopener">Caserito</a>, un SaaS para pequeños comercios en Perú que construí y mantengo en producción.',
       'profile.heading': 'Perfil',
       'profile.tag': 'Readme',
-      'profile.body': 'Egresado del Instituto Cibertec en Computación e Informática, actualmente validando esos estudios como estudiante de pregrado en la Universidad San Ignacio de Loyola (USIL). Genuinamente curioso por las tecnologías nuevas y la velocidad con la que avanza el rubro — buscando un rol frontend en el que crecer, con una base de backend lo bastante sólida para trabajar bien con el resto del equipo.',
+      'profile.body': 'Egresado del Instituto Cibertec en Computación e Informática, actualmente validando esos estudios como estudiante de pregrado en la Universidad San Ignacio de Loyola (USIL). Construir Caserito me enseñó a hacerme cargo de un producto de punta a punta, desde conversar con los dueños de las tiendas hasta enviar actualizaciones a sus celulares. Genuinamente curioso por las tecnologías nuevas y la velocidad con la que avanza el rubro, y buscando un rol frontend o full stack en el que crecer.',
       'experience.heading': 'Experiencia',
       'experience.tag': 'Changelog',
       'experience.e1.role': 'Desarrollador Full Stack Freelance',
@@ -741,6 +952,9 @@
       'experience.e2.p2': 'Desarrollé y mantuve funcionalidades de backend en Java (Spring Boot), incluyendo APIs REST y lógica de negocio.',
       'stack.tag': 'Herramientas',
       'stack.mobile': 'Móvil',
+      'stack.ai': 'IA',
+      'stack.harness': 'Harnesses de agentes (Herder)',
+      'stack.slm': 'Modelos pequeños (Qwen)',
       'education.heading': 'Educación y certificaciones',
       'education.tag': 'Registro',
       'education.link': 'ver certificado →',
@@ -765,7 +979,7 @@
       'strengths.s4': 'Adaptabilidad',
       'strengths.s5': 'Amable y orientado al servicio',
       'strengths.s6': 'Escucha activa',
-      'footer.heading': 'Hablemos de un rol frontend.',
+      'footer.heading': 'Hablemos de un rol frontend o full stack.',
       'footer.body': 'La forma más rápida de responder es por correo — con gusto te envío el CV completo o repasamos cualquier proyecto de arriba.',
       'footer.cta': 'Escríbeme →',
       'footer.updated': 'actualizado 2026'
@@ -775,14 +989,22 @@
     var button = document.getElementById('langToggle');
     var current = localStorage.getItem(STORAGE_KEY) === 'es' ? 'es' : 'en';
 
+    var altNodes = document.querySelectorAll('[data-i18n-alt]');
+
     // capture the original English markup once, before any swap
     nodes.forEach(function(el){ el._enHTML = el.innerHTML; });
+    altNodes.forEach(function(el){ el._enAlt = el.alt; });
 
     function applyInstant(lang){
       nodes.forEach(function(el){
         var key = el.getAttribute('data-i18n');
         el.innerHTML = lang === 'es' && es[key] ? es[key] : el._enHTML;
       });
+      altNodes.forEach(function(el){
+        var key = el.getAttribute('data-i18n-alt');
+        el.alt = lang === 'es' && es[key] ? es[key] : el._enAlt;
+      });
+      document.getElementById('cvLink').href = lang === 'es' ? 'JosephGutierrez_CV_ES.pdf' : 'JosephGutierrez_CV.pdf';
       document.documentElement.lang = lang;
       document.title = titles[lang];
       button.textContent = lang === 'es' ? 'EN' : 'ES';
